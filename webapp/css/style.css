@@ -1,0 +1,29 @@
+/**
+ * ToDo App Custom Styles
+ *
+ * sap_horizonテーマを基本とし、最小限のカスタムスタイルを追加
+ * SAPUI5では基本的にテーマのスタイルを尊重し、カスタムCSSは控えめに
+ */
+
+/* 完了済みToDoの取り消し線スタイル */
+.todoCompleted {
+    text-decoration: line-through;
+    color: #999 !important;
+}
+
+/* ToDoリストアイテムのホバー効果 */
+.todoListItem:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* 入力フィールドの幅調整 */
+.sapMInputBaseInner {
+    font-size: 1rem;
+}
+
+/* レスポンシブ対応: 小さい画面でのボタンテキスト非表示 */
+@media (max-width: 600px) {
+    .hideOnMobile {
+        display: none;
+    }
+}

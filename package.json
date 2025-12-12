@@ -1,0 +1,14 @@
+{
+  "name": "sapui5-todo-app",
+  "version": "1.0.0",
+  "description": "SAPUI5 ToDo Application - Learning Sample",
+  "scripts": {
+    "start": "ui5 serve --open index.html",
+    "build": "ui5 build --clean-dest",
+    "lint": "eslint webapp"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.0.0",
+    "eslint": "^8.0.0"
+  }
+}

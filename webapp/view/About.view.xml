@@ -1,0 +1,74 @@
+<!--
+    About.view.xml - サンプル説明ページ
+-->
+<mvc:View
+    controllerName="com.example.todoapp.controller.About"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="aboutPage"
+        title="{i18n>aboutPageTitle}"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="{i18n>aboutTitle}"
+                    class="sapUiSmallMarginBottom" />
+
+                <FormattedText
+                    htmlText="{i18n>aboutDescription}"
+                    class="sapUiSmallMarginBottom" />
+
+                <Title
+                    text="{i18n>featuresTitle}"
+                    level="H3"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom" />
+
+                <List>
+                    <StandardListItem
+                        title="{i18n>feature1}"
+                        icon="sap-icon://add" />
+                    <StandardListItem
+                        title="{i18n>feature2}"
+                        icon="sap-icon://accept" />
+                    <StandardListItem
+                        title="{i18n>feature3}"
+                        icon="sap-icon://edit" />
+                    <StandardListItem
+                        title="{i18n>feature4}"
+                        icon="sap-icon://filter" />
+                    <StandardListItem
+                        title="{i18n>feature5}"
+                        icon="sap-icon://save" />
+                </List>
+
+                <Title
+                    text="{i18n>techStackTitle}"
+                    level="H3"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom" />
+
+                <List>
+                    <StandardListItem
+                        title="SAPUI5 / OpenUI5"
+                        description="{i18n>techUI5Desc}" />
+                    <StandardListItem
+                        title="sap.m Library"
+                        description="{i18n>techSapMDesc}" />
+                    <StandardListItem
+                        title="JSONModel"
+                        description="{i18n>techJsonModelDesc}" />
+                    <StandardListItem
+                        title="localStorage"
+                        description="{i18n>techLocalStorageDesc}" />
+                </List>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

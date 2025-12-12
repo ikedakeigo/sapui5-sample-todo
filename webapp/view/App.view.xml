@@ -1,0 +1,20 @@
+<!--
+    App.view.xml - ルートビュー
+
+    Reactでいうと、<BrowserRouter>を含むApp.jsxに相当。
+    sap.m.App がルーティングのコンテナとなり、
+    子ページ（Main, About）がここに動的にレンダリングされる。
+-->
+<mvc:View
+    controllerName="com.example.todoapp.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <!--
+        sap.m.App はルーティングのコンテナ
+        id="appContainer" は manifest.json の routing.config.controlId と一致させる
+    -->
+    <App id="appContainer" />
+
+</mvc:View>

@@ -1,0 +1,134 @@
+<!--
+    Main.view.xml - ToDo一覧画面
+
+    SAPUI5のビューは宣言的にXMLで記述する（JSX的な感覚に近い）
+    データバインディングは {モデル名>パス} の形式
+    デフォルトモデル（名前なし）の場合は {/パス} となる
+-->
+<mvc:View
+    controllerName="com.example.todoapp.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="mainPage"
+        title="{i18n>mainPageTitle}"
+        showNavButton="false">
+
+        <!-- ヘッダーツールバー（Aboutへのナビゲーション） -->
+        <customHeader>
+            <Toolbar>
+                <Title text="{i18n>appTitle}" />
+                <ToolbarSpacer />
+                <Button
+                    icon="sap-icon://hint"
+                    tooltip="{i18n>aboutButtonTooltip}"
+                    press=".onNavToAbout" />
+            </Toolbar>
+        </customHeader>
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <!-- 新規ToDo入力エリア -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Input
+                        id="newTodoInput"
+                        placeholder="{i18n>newTodoPlaceholder}"
+                        value="{/newTodoTitle}"
+                        width="100%"
+                        submit=".onAddTodo"
+                        class="sapUiSmallMarginEnd" />
+                    <Button
+                        text="{i18n>addButton}"
+                        type="Emphasized"
+                        press=".onAddTodo" />
+                </HBox>
+
+                <!-- フィルターとカウント表示 -->
+                <Toolbar class="sapUiSmallMarginBottom">
+                    <SegmentedButton
+                        id="filterSegmentedButton"
+                        selectedKey="{/filter}"
+                        selectionChange=".onFilterChange">
+                        <items>
+                            <SegmentedButtonItem
+                                key="all"
+                                text="{i18n>filterAll}" />
+                            <SegmentedButtonItem
+                                key="active"
+                                text="{i18n>filterActive}" />
+                            <SegmentedButtonItem
+                                key="completed"
+                                text="{i18n>filterCompleted}" />
+                        </items>
+                    </SegmentedButton>
+
+                    <ToolbarSpacer />
+
+                    <!-- 残り件数表示 -->
+                    <Text text="{
+                        parts: ['/activeCount', 'i18n>itemsLeft'],
+                        formatter: '.formatter.formatItemsLeft'
+                    }" />
+
+                    <ToolbarSpacer />
+
+                    <!-- 完了済みを全削除 -->
+                    <Button
+                        text="{i18n>clearCompleted}"
+                        press=".onClearCompleted"
+                        visible="{/hasCompleted}" />
+                </Toolbar>
+
+                <!-- ToDoリスト -->
+                <List
+                    id="todoList"
+                    items="{
+                        path: '/todos',
+                        sorter: { path: 'createdAt', descending: true }
+                    }"
+                    noDataText="{i18n>noTodos}"
+                    mode="None">
+
+                    <CustomListItem class="todoListItem">
+                        <HBox alignItems="Center" width="100%">
+
+                            <!-- 完了チェックボックス -->
+                            <CheckBox
+                                selected="{completed}"
+                                select=".onToggleTodo"
+                                class="sapUiSmallMarginEnd" />
+
+                            <!-- タイトル（完了時は取り消し線） -->
+                            <Text
+                                text="{title}"
+                                class="{= ${completed} ? 'todoCompleted' : '' }"
+                                width="100%" />
+
+                            <!-- 編集ボタン -->
+                            <Button
+                                icon="sap-icon://edit"
+                                type="Transparent"
+                                press=".onEditTodo"
+                                tooltip="{i18n>editButtonTooltip}" />
+
+                            <!-- 削除ボタン -->
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Transparent"
+                                press=".onDeleteTodo"
+                                tooltip="{i18n>deleteButtonTooltip}" />
+
+                        </HBox>
+                    </CustomListItem>
+
+                </List>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>
